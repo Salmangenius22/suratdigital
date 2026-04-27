@@ -1,0 +1,117 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: 'Poppins', sans-serif;
+}
+
+body {
+  background: linear-gradient(135deg, #ffd6e7, #ffeef5);
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.container {
+  perspective: 1000px;
+}
+
+.envelope {
+  position: relative;
+  width: 320px;
+  height: 220px;
+  cursor: pointer;
+  transition: 0.5s;
+}
+
+.front {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  background: #ff8fab;
+  border-radius: 10px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+}
+
+.front::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  border-left: 160px solid transparent;
+  border-right: 160px solid transparent;
+  border-top: 110px solid #ffb3c6;
+  border-radius: 10px;
+  transform-origin: top;
+  transition: 0.8s;
+  z-index: 2;
+}
+
+.letter {
+  position: absolute;
+  width: 90%;
+  height: 90%;
+  background: white;
+  top: 5%;
+  left: 5%;
+  border-radius: 10px;
+  padding: 20px;
+  overflow-y: auto;
+  transform: translateY(50px);
+  opacity: 0;
+  transition: 0.8s;
+  z-index: 1;
+  box-shadow: inset 0 0 10px rgba(0,0,0,0.1);
+}
+
+.letter h2 {
+  text-align: center;
+  margin-bottom: 15px;
+  color: #ff4d88;
+}
+
+.letter p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-bottom: 12px;
+  color: #444;
+}
+
+.signature {
+  text-align: right;
+  font-style: italic;
+  color: #ff4d88;
+  margin-top: 15px;
+}
+
+.heart {
+  position: absolute;
+  font-size: 35px;
+  top: 85px;
+  left: 140px;
+  z-index: 3;
+  animation: pulse 1.5s infinite;
+}
+
+.envelope.open .front::before {
+  transform: rotateX(180deg);
+}
+
+.envelope.open .letter {
+  transform: translateY(-80px);
+  opacity: 1;
+  z-index: 5;
+}
+
+@keyframes pulse {
+  0% {
+    transform: scale(1);
+  }
+  50% {
+    transform: scale(1.15);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
